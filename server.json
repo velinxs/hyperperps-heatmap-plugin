@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.hyperperps/liquidation-heatmap",
+  "title": "Hyperliquid Liquidation Heatmap – Crypto Trading – by HyperPerps",
+  "description": "Live Hyperliquid liquidation heatmap: liquidation clusters, stop pools, TP walls, crowd positioning.",
+  "version": "1.1.0",
+  "websiteUrl": "https://hyperperps.app/hyperliquid-liquidation-heatmap",
+  "repository": {
+    "url": "https://github.com/velinxs/hyperperps-heatmap-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://hyperperps.app/hyperperps-logo-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hyperperps.app/mcp"
+    }
+  ]
+}
