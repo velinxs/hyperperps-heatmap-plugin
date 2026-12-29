@@ -1,7 +1,7 @@
 {
   "name": "hyperperps-liquidation-heatmap",
   "displayName": "Hyperliquid Liquidation Heatmap – Crypto Trading – by HyperPerps",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live Hyperliquid liquidation heatmap for crypto trading: liquidation clusters, stop-loss pools, take-profit walls and crowd positioning for BTC, ETH, SOL and HYPE, from a remote MCP server. No API key.",
   "author": {
     "name": "HyperPerps",

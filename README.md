@@ -2,8 +2,9 @@
 
 Hyperliquid liquidation heatmap and crypto heatmap, live, as a remote MCP server. Ask your AI where BTC, ETH, SOL or HYPE traders get liquidated, where their stop-losses and take-profits rest, and how the crowd is positioned. No API key, no account.
 
-- **Server:** `https://hyperperps.app/mcp` (Streamable HTTP, read-only)
-- **Tool:** `get_liquidation_heatmap`
+- **Server:** `https://hyperperps.app/mcp` (Streamable HTTP)
+- **Tools:** `get_liquidation_heatmap` and `get_heatmap_field_definitions`, both read-only
+- **What it sends:** the coin, range and levels you ask about. Nothing else from your chat.
 - **Markets:** BTC, ETH, SOL, HYPE
 - **Live chart:** [hyperperps.app/hyperliquid-liquidation-heatmap](https://hyperperps.app/hyperliquid-liquidation-heatmap)
 
@@ -44,7 +45,9 @@ claude mcp add --transport http hyperperps https://hyperperps.app/mcp
 }
 ```
 
-## Tool
+## Tools
+
+Both tools only read market data. Neither can trade, move funds, or create or change anything.
 
 `get_liquidation_heatmap`
 
@@ -54,7 +57,9 @@ claude mcp add --transport http hyperperps https://hyperperps.app/mcp
 | `range` | no | Percent from price to include, e.g. `25`, or `all` |
 | `levels` | no | Walls per side, biggest first, e.g. `50`, or `all` |
 
-Default: walls within 5% of price, the biggest per side.
+Default: walls within 5% of price, the biggest per side. Each result also links that coin's live chart as its source.
+
+Limit: 500 heatmap calls a day per IP address. Over that, the tool returns an error with the reset time.
 
 `get_heatmap_field_definitions` (no arguments) returns what every field means.
 
@@ -77,7 +82,7 @@ Field definitions: `https://hyperperps.app/api/public/heatmap`, or the `get_heat
 
 ## Always current
 
-This plugin is a thin pointer to the hosted server. Tool list, field definitions and usage notes all come from `https://hyperperps.app/mcp` when you connect, so new fields and markets reach you without updating the plugin.
+The data comes live from the hosted server, so new fields and markets appear without updating the plugin. `get_heatmap_field_definitions` returns the current meaning of each field.
 
 ## Support
 
